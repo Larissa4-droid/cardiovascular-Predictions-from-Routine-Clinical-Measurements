@@ -1,0 +1,11 @@
+Exp,Approach,Settings,Sel_ROC_AUC,Test_Acc,Precision,Recall,F1,Test_ROC_AUC,Test_PR_AUC,Notes
+E1,Logistic Regression,"C=1.0, L2",0.7923,0.7299,0.7551,0.6716,0.7109,0.7944,0.7777,Linear baseline
+E2,Logistic Regression (bal.),"C=0.05, class_weight=balanced",0.7923,0.7312,0.753,0.6796,0.7144,0.7943,0.7776,Cost-sensitive
+E3,Random Forest,"200 trees, full depth",0.7718,0.7094,0.7105,0.6959,0.7031,0.7719,0.7533,Unconstrained
+E4,Random Forest (tuned),"400, depth=8, leaf=20, sqrt",0.7997,0.7376,0.7685,0.6719,0.7169,0.8009,0.7851,Variance-controlled
+E5,HistGradientBoosting,"lr=0.1, default",0.8006,0.734,0.7492,0.6947,0.721,0.8022,0.7852,Boosted trees
+E6,HistGradientBoosting (tuned),"lr=0.05, depth=4, iter=400, L2=1",0.8011,0.7342,0.752,0.6902,0.7197,0.802,0.7831,Shrinkage + shallow
+E7,Keras Sequential,"64-32, Adam 1e-3, no reg",0.7943,0.7366,0.7547,0.6927,0.7224,0.8023,0.7844,Minimal MLP
+E8,Keras Sequential (reg.),"128-64, BN+Drop0.3+L2, Adam 5e-4",0.795,0.7374,0.7579,0.6891,0.7219,0.803,0.7879,Regularised MLP
+E9,Keras Functional (Wide&Deep),deep 128-64-32 + wide 16,0.7956,0.7372,0.7588,0.6872,0.7212,0.8026,0.7854,Non-sequential topology
+E10,Keras Functional (Embeddings),"emb(chol,gluc)+numeric branch",0.7937,0.7357,0.7571,0.6856,0.7196,0.8004,0.7842,Multi-input + entity embeddings
